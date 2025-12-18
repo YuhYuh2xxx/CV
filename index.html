@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đậu Quang Huy - CV Cá nhân</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #e0e6ed;
+        background-color: #0f1419;
+      }
+
+      .container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: 320px;
+        background-color: #1a2332;
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .profile-header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+      }
+
+      .profile-header p {
+        font-size: 1.125rem;
+        color: #94a3b8;
+        margin-bottom: 20px;
+      }
+
+      .tagline {
+        font-size: 0.9375rem;
+        color: #7c8da6;
+        line-height: 1.5;
+      }
+
+      .nav-menu {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .nav-menu li {
+        padding: 12px 0;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .nav-menu li.active {
+        border-bottom-color: #ff6b35;
+      }
+
+      .nav-menu li a {
+        text-decoration: none;
+        color: #94a3b8;
+        font-size: 0.9375rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-menu li:hover a,
+      .nav-menu li.active a {
+        color: #ffffff;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 80px 100px;
+        overflow-y: auto;
+      }
+
+      .section {
+        margin-bottom: 80px;
+        max-width: 900px;
+      }
+
+      .section-title {
+        font-size: 0.875rem;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 24px;
+        font-weight: 600;
+      }
+
+      .about-text {
+        font-size: 1.125rem;
+        line-height: 1.8;
+        color: #cbd5e1;
+        margin-bottom: 24px;
+      }
+
+      .about-text strong {
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .timeline-item {
+        margin-bottom: 48px;
+        padding-bottom: 48px;
+        border-bottom: 1px solid #2d3748;
+      }
+
+      .timeline-item:last-child {
+        border-bottom: none;
+      }
+
+      .timeline-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+      }
+
+      .timeline-date {
+        font-size: 0.875rem;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .timeline-title {
+        font-size: 1.5rem;
+        color: #ffffff;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .timeline-company {
+        font-size: 1.125rem;
+        color: #94a3b8;
+        margin-bottom: 16px;
+      }
+
+      .timeline-description {
+        color: #cbd5e1;
+        line-height: 1.7;
+      }
+
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .skill-tag {
+        background-color: #0f4c5c;
+        color: #5eead4;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .skill-tag:hover {
+        background-color: #1a6d7e;
+        transform: translateY(-2px);
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #cbd5e1;
+        font-size: 1rem;
+      }
+
+      .contact-item a {
+        color: #5eead4;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .contact-item a:hover {
+        color: #ff6b35;
+      }
+
+      @media (max-width: 1024px) {
+        .container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          padding: 40px 30px;
+        }
+
+        .main-content {
+          padding: 40px 30px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .profile-header h1 {
+          font-size: 2rem;
+        }
+
+        .timeline-header {
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .main-content {
+          padding: 30px 20px;
+        }
+
+        .sidebar {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="profile-header">
+          <h1>Đậu Quang Huy</h1>
+          <p>Web Developer</p>
+          <p class="tagline">
+            Thiết kế và phát triển các trải nghiệm web đẹp mắt, dễ tiếp cận và
+            tối ưu.
+          </p>
+        </div>
+
+        <nav>
+          <ul class="nav-menu">
+            <li class="active"><a href="#about">GIỚI THIỆU</a></li>
+            <li><a href="#experience">KINH NGHIỆM</a></li>
+            <li><a href="#education">HỌC VẤN</a></li>
+            <li><a href="#skills">KỸ NĂNG</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <section id="about" class="section">
+          <h2 class="section-title">Giới thiệu</h2>
+          <div class="about-text">
+            <p>
+              Tôi là một nhà phát triển web đam mê tạo ra những giao diện người
+              dùng đẹp mắt, dễ tiếp cận và được xây dựng tối ưu. Công việc yêu
+              thích của tôi nằm ở giao điểm giữa thiết kế và phát triển, tạo ra
+              những trải nghiệm không chỉ đẹp mà còn được xây dựng tỉ mỉ cho
+              hiệu suất và khả năng sử dụng.
+            </p>
+          </div>
+          <div class="about-text">
+            <p>
+              Hiện tại, tôi là <strong>Senior Frontend Engineer</strong> tại
+              <strong>ABC Company</strong>, chuyên về khả năng tiếp cận. Tôi
+              đóng góp vào việc tạo và bảo trì các thành phần UI hỗ trợ nền tảng
+              của công ty, đảm bảo đáp ứng các tiêu chuẩn khả năng tiếp cận web
+              và các phương pháp tốt nhất để mang lại trải nghiệm người dùng
+              toàn diện.
+            </p>
+          </div>
+          <div class="about-text">
+            <p>
+              Trong quá khứ, tôi đã có cơ hội phát triển phần mềm trong nhiều
+              môi trường khác nhau - từ <strong>các agency quảng cáo</strong> và
+              <strong>công ty lớn</strong> đến <strong>startup</strong> và
+              <strong>studio sản phẩm số nhỏ</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section id="experience" class="section">
+          <h2 class="section-title">Kinh nghiệm làm việc</h2>
+
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-date">2032 — Hiện tại</span>
+            </div>
+            <h3 class="timeline-title">
+              Senior Frontend Engineer, Accessibility
+            </h3>
+            <p class="timeline-company">ABC Company ↗</p>
+            <p class="timeline-description">
+              Xây dựng và duy trì các thành phần quan trọng được sử dụng để xây
+              dựng giao diện người dùng của ABC Company, trên toàn bộ sản phẩm.
+              Làm việc chặt chẽ với các nhóm chức năng chéo, bao gồm các nhà
+              phát triển, nhà thiết kế và quản lý sản phẩm, để triển khai và ủng
+              hộ các phương pháp tốt nhất về khả năng tiếp cận web.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-date">2020 — 2022</span>
+            </div>
+            <h3 class="timeline-title">Frontend Developer</h3>
+            <p class="timeline-company">XYZ Digital Studio</p>
+            <p class="timeline-description">
+              Phát triển và triển khai các ứng dụng web responsive cho nhiều
+              khách hàng khác nhau. Tối ưu hóa hiệu suất trang web và đảm bảo
+              trải nghiệm người dùng mượt mà trên tất cả các thiết bị. Hợp tác
+              với đội thiết kế để hiện thực hóa các khái niệm sáng tạo thành sản
+              phẩm chức năng.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-date">2029 — 2031</span>
+            </div>
+            <h3 class="timeline-title">Junior Web Developer</h3>
+            <p class="timeline-company">Tech Solutions Vietnam</p>
+            <p class="timeline-description">
+              Hỗ trợ phát triển website cho doanh nghiệp vừa và nhỏ. Học hỏi và
+              áp dụng các công nghệ web hiện đại. Tham gia vào toàn bộ quy trình
+              phát triển từ thiết kế đến triển khai.
+            </p>
+          </div>
+        </section>
+
+        <section id="education" class="section">
+          <h2 class="section-title">Học vấn</h2>
+
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-date">2024 — 2029</span>
+            </div>
+            <h3 class="timeline-title">Kỹ sư Công Nghệ Thông Tin</h3>
+            <p class="timeline-company">Đại học Vinh</p>
+            <p class="timeline-description">
+              Tốt nghiệp với bằng Kỹ sư Công Nghệ Thông Tin, tập trung vào phát
+              triển phần mềm và các hệ thống web. Tham gia nhiều dự án nhóm và
+              cá nhân, phát triển kỹ năng lập trình và giải quyết vấn đề.
+            </p>
+          </div>
+        </section>
+
+        <section id="skills" class="section">
+          <h2 class="section-title">Kỹ năng</h2>
+          <div class="skills-grid">
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">HTML & CSS</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">Responsive Design</span>
+            <span class="skill-tag">Web Accessibility</span>
+            <span class="skill-tag">Performance Optimization</span>
+            <span class="skill-tag">UI/UX Design</span>
+          </div>
+        </section>
+
+        <section id="contact" class="section">
+          <h2 class="section-title">Liên hệ</h2>
+          <div class="contact-info">
+            <div class="contact-item">
+              <span>📧 Email:</span>
+              <a href="#">huyquangdau15206@email.com</a>
+            </div>
+            <div class="contact-item">
+              <span>📱 Điện thoại:</span>
+              <a href="#">+84 123 456 789</a>
+            </div>
+            <div class="contact-item">
+              <span>📍 Địa chỉ:</span>
+              <span>Nghệ An, Việt Nam</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
